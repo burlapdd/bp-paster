@@ -1,0 +1,74 @@
+{
+	"name": "bp-paster",
+	"publisher": "burlap",
+	"displayName": "BP Paster",
+	"description": "Save text in the sidebar, per repo or per account, and copy it back with one click.",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/burlapdd/bp-paster.git"
+	},
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"extensionKind": [
+		"ui"
+	],
+	"main": "./extension.js",
+	"activationEvents": [
+		"onWebviewPanel:bpPaster.tab"
+	],
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": true
+		},
+		"virtualWorkspaces": true
+	},
+	"scripts": {
+		"test": "node --test",
+		"package": "npx --yes @vscode/vsce package"
+	},
+	"contributes": {
+		"commands": [
+			{
+				"command": "bpPaster.openInTab",
+				"category": "BP Paster",
+				"title": "Open in Editor Tab",
+				"icon": "$(link-external)"
+			}
+		],
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "bpPaster",
+					"title": "BP Paster",
+					"icon": "media/icon.svg"
+				}
+			]
+		},
+		"views": {
+			"bpPaster": [
+				{
+					"type": "webview",
+					"id": "bpPaster.view",
+					"name": "Saved text",
+					"icon": "media/icon.svg"
+				}
+			]
+		},
+		"menus": {
+			"view/title": [
+				{
+					"command": "bpPaster.openInTab",
+					"when": "view == bpPaster.view",
+					"group": "navigation"
+				}
+			]
+		}
+	}
+}

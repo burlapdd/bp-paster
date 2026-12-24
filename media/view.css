@@ -1,0 +1,156 @@
+body {
+	box-sizing: border-box;
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 12px;
+	color: var(--vscode-foreground);
+	font-family: var(--vscode-font-family);
+	font-size: var(--vscode-font-size);
+}
+
+[hidden] {
+	display: none !important;
+}
+
+button {
+	padding: 4px 10px;
+	border: 1px solid var(--vscode-button-border, transparent);
+	border-radius: 3px;
+	background: var(--vscode-button-secondaryBackground);
+	color: var(--vscode-button-secondaryForeground);
+	font: inherit;
+	cursor: pointer;
+}
+
+button:hover {
+	background: var(--vscode-button-secondaryHoverBackground);
+}
+
+button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+	outline-offset: 1px;
+}
+
+.scopes {
+	display: flex;
+	border-bottom: 1px solid var(--vscode-widget-border, var(--vscode-contrastBorder, transparent));
+}
+
+.scopes button {
+	flex: 1;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	background: none;
+	color: var(--vscode-descriptionForeground);
+}
+
+.scopes button:hover {
+	color: var(--vscode-foreground);
+}
+
+.scopes button[aria-pressed='true'] {
+	border-bottom-color: var(--vscode-focusBorder);
+	color: var(--vscode-foreground);
+}
+
+#where,
+#empty {
+	margin: 10px 0;
+	color: var(--vscode-descriptionForeground);
+	overflow-wrap: anywhere;
+}
+
+#repos {
+	width: 100%;
+	margin: 10px 0;
+	padding: 4px;
+	border: 1px solid var(--vscode-dropdown-border, transparent);
+	border-radius: 3px;
+	background: var(--vscode-dropdown-background);
+	color: var(--vscode-dropdown-foreground);
+	font: inherit;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 14px;
+}
+
+textarea {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 6px;
+	border: 1px solid var(--vscode-input-border, var(--vscode-widget-border, transparent));
+	border-radius: 3px;
+	background: var(--vscode-input-background);
+	color: var(--vscode-input-foreground);
+	font: inherit;
+	resize: vertical;
+}
+
+textarea::placeholder {
+	color: var(--vscode-input-placeholderForeground);
+}
+
+#save {
+	background: var(--vscode-button-background);
+	color: var(--vscode-button-foreground);
+}
+
+#save:hover:enabled {
+	background: var(--vscode-button-hoverBackground);
+}
+
+#entries {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#entries li {
+	margin-bottom: 8px;
+	padding: 8px;
+	border: 1px solid var(--vscode-widget-border, var(--vscode-contrastBorder, transparent));
+	border-radius: 4px;
+	background: var(--vscode-editorWidget-background);
+}
+
+#entries pre {
+	max-height: 14em;
+	margin: 0 0 8px;
+	overflow: auto;
+	font-family: var(--vscode-editor-font-family);
+	font-size: var(--vscode-editor-font-size);
+	tab-size: 4;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.actions time {
+	flex: 1;
+	color: var(--vscode-descriptionForeground);
+	font-size: 0.9em;
+}
+
+#status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
